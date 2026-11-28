@@ -10,3 +10,7 @@ Route::get('/', function () {
 
 Route::resource('students', StudentController::class);
 Route::resource('courses', CourseController::class);
+
+// Route::get('/user', function () {
+//     return 'hellooo';
+// });
