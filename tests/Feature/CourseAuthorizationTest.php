@@ -38,35 +38,35 @@ class CourseAuthorizationTest extends TestCase
 
     public function test_user_only_sees_own_courses(): void
     {
-        $alice = User::factory()->create();
-        $bob = User::factory()->create();
-        $this->courseFor($alice, 'Alice Course');
-        $this->courseFor($bob, 'Bob Course');
+        $userA = User::factory()->create();
+        $userB = User::factory()->create();
+        $this->courseFor($userA, 'User A Course');
+        $this->courseFor($userB, 'User B Course');
 
-        $this->actingAs($alice)->get('/courses')
-            ->assertSee('Alice Course')
-            ->assertDontSee('Bob Course');
+        $this->actingAs($userA)->get('/courses')
+            ->assertSee('User A Course')
+            ->assertDontSee('User B Course');
     }
 
     public function test_user_cannot_touch_someone_elses_course(): void
     {
-        $alice = User::factory()->create();
-        $bobCourse = $this->courseFor(User::factory()->create(), 'Bob Course');
+        $userA = User::factory()->create();
+        $userBCourse = $this->courseFor(User::factory()->create(), 'User B Course');
 
-        $this->actingAs($alice)->get("/courses/{$bobCourse->id}")->assertForbidden();
-        $this->actingAs($alice)->get("/courses/{$bobCourse->id}/edit")->assertForbidden();
-        $this->actingAs($alice)->put("/courses/{$bobCourse->id}", $this->data)->assertForbidden();
-        $this->actingAs($alice)->delete("/courses/{$bobCourse->id}")->assertForbidden();
+        $this->actingAs($userA)->get("/courses/{$userBCourse->id}")->assertForbidden();
+        $this->actingAs($userA)->get("/courses/{$userBCourse->id}/edit")->assertForbidden();
+        $this->actingAs($userA)->put("/courses/{$userBCourse->id}", $this->data)->assertForbidden();
+        $this->actingAs($userA)->delete("/courses/{$userBCourse->id}")->assertForbidden();
 
-        $this->assertDatabaseHas('courses', ['id' => $bobCourse->id, 'name' => 'Bob Course']);
+        $this->assertDatabaseHas('courses', ['id' => $userBCourse->id, 'name' => 'User B Course']);
     }
 
     public function test_admin_can_see_and_manage_every_course(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
-        $course = $this->courseFor(User::factory()->create(), 'Bob Course');
+        $course = $this->courseFor(User::factory()->create(), 'User B Course');
 
-        $this->actingAs($admin)->get('/courses')->assertSee('Bob Course');
+        $this->actingAs($admin)->get('/courses')->assertSee('User B Course');
         $this->actingAs($admin)->get("/courses/{$course->id}/edit")->assertOk();
         $this->actingAs($admin)->put("/courses/{$course->id}", ['name' => 'Edited by Admin'] + $this->data)
             ->assertRedirect("/courses/{$course->id}");

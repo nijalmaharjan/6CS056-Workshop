@@ -14,14 +14,14 @@ class AuthTest extends TestCase
     public function test_user_can_register_and_gets_user_role(): void
     {
         $this->post('/register', [
-            'name' => 'Sita Rai',
-            'email' => 'sita@example.com',
+            'name' => 'Test User',
+            'email' => 'test.user@example.com',
             'password' => 'Password123',
             'password_confirmation' => 'Password123',
             'role' => 'admin', // must be ignored
         ])->assertRedirect('/courses');
 
-        $user = User::where('email', 'sita@example.com')->first();
+        $user = User::where('email', 'test.user@example.com')->first();
         $this->assertSame('user', $user->role);
         $this->assertAuthenticatedAs($user);
     }
@@ -43,13 +43,13 @@ class AuthTest extends TestCase
     public function test_password_is_stored_hashed(): void
     {
         $this->post('/register', [
-            'name' => 'Hari',
-            'email' => 'hari@example.com',
+            'name' => 'Second Test',
+            'email' => 'second.test@example.com',
             'password' => 'Password123',
             'password_confirmation' => 'Password123',
         ]);
 
-        $user = User::where('email', 'hari@example.com')->first();
+        $user = User::where('email', 'second.test@example.com')->first();
         $this->assertNotSame('Password123', $user->password);
         $this->assertTrue(Hash::check('Password123', $user->password));
     }
