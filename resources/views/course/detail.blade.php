@@ -12,6 +12,7 @@
     <p><strong>Fee:</strong> {{ number_format($course->fee, 2) }}</p>
     <p><strong>Difficulty:</strong> {{ $course->difficulty }}</p>
     <p><strong>Active:</strong> {{ $course->is_active ? 'Yes' : 'No' }}</p>
+    <p><strong>Owner:</strong> {{ $course->user?->name ?? '-' }}</p>
 
     <a href="{{ route('courses.edit', $course) }}" class="btn">Edit Course</a>
     <a href="{{ route('courses.index') }}">Back to Courses</a>

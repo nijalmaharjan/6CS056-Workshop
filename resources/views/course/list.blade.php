@@ -3,7 +3,7 @@
 @section('title', 'Courses')
 
 @section('content')
-    <h1>Courses</h1>
+    <h1>{{ auth()->user()->isAdmin() ? 'All Courses' : 'My Courses' }}</h1>
     <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
 
     <table>
@@ -15,6 +15,9 @@
                 <th>Fee</th>
                 <th>Difficulty</th>
                 <th>Active</th>
+                @if(auth()->user()->isAdmin())
+                    <th>Owner</th>
+                @endif
                 <th>Actions</th>
             </tr>
         </thead>
@@ -27,6 +30,9 @@
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
+                    @if(auth()->user()->isAdmin())
+                        <td>{{ $course->user?->name ?? '-' }}</td>
+                    @endif
                     <td>
                         <a href="{{ route('courses.show', $course) }}">View</a>
                         <a href="{{ route('courses.edit', $course) }}">Edit</a>
@@ -35,7 +41,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7">No courses found.</td>
+                    <td colspan="{{ auth()->user()->isAdmin() ? 8 : 7 }}">No courses found.</td>
                 </tr>
             @endforelse
         </tbody>

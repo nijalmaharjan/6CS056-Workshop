@@ -13,7 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Guests hitting a protected page go to /login; logged-in users hitting /login or /register go to /courses.
+        $middleware->redirectGuestsTo('/login');
+        $middleware->redirectUsersTo('/courses');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
