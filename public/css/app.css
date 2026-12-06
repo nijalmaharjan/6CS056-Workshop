@@ -55,3 +55,9 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
     font-size: 16px; margin-left: 20px; padding: 0; font-family: inherit;
 }
 .form-group input[type="password"] { width: 100%; max-width: 400px; padding: 6px; }
+
+/* Workshop 5: search box and pagination */
+.search-box { margin-top: 16px; margin-bottom: 0; }
+.search-box input[type="search"] { width: 100%; max-width: 400px; padding: 6px; }
+.pagination { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.pagination .btn:disabled { background: #9ca3af; cursor: not-allowed; }

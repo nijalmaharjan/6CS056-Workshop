@@ -23,6 +23,11 @@ Route::middleware('auth')->group(function () {
     // The welcome page links to /dashboard, send it to the course list.
     Route::redirect('/dashboard', '/courses')->name('dashboard');
 
+    // Workshop 5: these must come BEFORE the resource routes,
+    // otherwise /students/data and /courses/search would match /students/{student} and /courses/{course}.
+    Route::get('/students/data', [StudentController::class, 'data'])->name('students.data');
+    Route::get('/courses/search', [CourseController::class, 'search'])->name('courses.search');
+
     Route::resource('students', StudentController::class);
     Route::resource('courses', CourseController::class);
 

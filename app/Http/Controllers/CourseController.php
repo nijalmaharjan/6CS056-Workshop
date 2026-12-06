@@ -21,6 +21,34 @@ class CourseController extends Controller
         return view('course.list', ['courses' => $courses]);
     }
 
+    /**
+     * Workshop 5: search courses by name and return them as JSON for the Fetch API.
+     * Example: /courses/search?search=laravel
+     */
+    public function search(Request $request)
+    {
+        // Extract the search parameter.
+        $search = trim((string) $request->query('search', ''));
+
+        // Build the course query. The same rule as index():
+        // admin searches every course, a normal user only searches their own courses.
+        $user = $request->user();
+
+        $query = $user->isAdmin()
+            ? Course::with('user:id,name')
+            : $user->courses();
+
+        // Courses whose name contains the search term (an empty search returns all of them).
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        // Return the matching courses as JSON.
+        return response()->json([
+            'courses' => $query->latest()->get(),
+        ]);
+    }
+
     public function create()
     {
         return view('course.create');
