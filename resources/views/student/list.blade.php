@@ -1,31 +1,44 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-    <div class="form-group search-box">
-        <label for="student-search">Search Students</label>
-        <input type="search" id="student-search" placeholder="Search students by name or email..." autocomplete="off">
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">Students</h1>
+            <p class="mt-1 text-sm text-gray-600">View, search and manage student records.</p>
+        </div>
+        <x-button :href="route('students.create')">Create Student</x-button>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 p-4">
+            <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
+            <input type="search" id="student-search" placeholder="Search students by name or email..." autocomplete="off"
+                   class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none md:max-w-md">
+        </div>
 
-    <div id="student-pagination" class="pagination">
-        <button type="button" id="student-previous" class="btn" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" class="btn">Next</button>
+        {{-- On narrow screens only the table scrolls sideways, not the whole page. --}}
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[700px] text-left text-sm">
+                <thead class="border-b border-gray-200 bg-gray-100 text-gray-600">
+                    <tr>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">ID</th>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Name</th>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Email</th>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Phone</th>
+                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Actions</th>
+                    </tr>
+                </thead>
+                {{-- Row and cell styles sit on the tbody so they also apply to rows added by JavaScript. --}}
+                <tbody id="student-table-body"
+                       class="divide-y divide-gray-200 whitespace-nowrap *:hover:bg-gray-50 [&_td]:px-4 [&_td]:py-3">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
+
+        <div id="student-pagination" class="flex items-center justify-between gap-3 border-t border-gray-200 p-4 sm:justify-start">
+            <x-button type="button" id="student-previous" disabled>Previous</x-button>
+            <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+            <x-button type="button" id="student-next">Next</x-button>
+        </div>
     </div>
 
     <script>
@@ -81,7 +94,7 @@
                 document.querySelector('#student-previous').disabled = true;
                 document.querySelector('#student-next').disabled = true;
                 studentTableBody.innerHTML = `
-                    <tr><td colspan="5"><span class="error">Could not load students. Please try again.</span></td></tr>
+                    <tr><td colspan="5"><span class="text-red-600">Could not load students. Please try again.</span></td></tr>
                 `;
             }
         }
@@ -109,17 +122,17 @@
                 studentTableRows += `
                     <tr>
                         <td>${student.id}</td>
-                        <td>${escapeHtml(student.name)}</td>
+                        <td class="min-w-48 font-medium whitespace-normal">${escapeHtml(student.name)}</td>
                         <td>${escapeHtml(student.email)}</td>
                         <td>${escapeHtml(student.phone)}</td>
                         <td>
-                            <a href="/students/${student.id}">View</a>
-                            <a href="/students/${student.id}/edit">Edit</a>
-                            <form action="/students/${student.id}" method="POST" class="inline-form"
+                            <a href="/students/${student.id}" class="rounded-md px-2 py-1 font-medium text-blue-600 hover:bg-blue-50">View</a>
+                            <a href="/students/${student.id}/edit" class="rounded-md px-2 py-1 font-medium text-blue-600 hover:bg-blue-50">Edit</a>
+                            <form action="/students/${student.id}" method="POST" class="inline-flex"
                                   onsubmit="return confirm('Are you sure you want to delete this record?')">
                                 <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                 <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="btn">Delete</button>
+                                <button type="submit" class="cursor-pointer rounded-md px-2 py-1 font-medium text-red-600 hover:bg-red-50">Delete</button>
                             </form>
                         </td>
                     </tr>

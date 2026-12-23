@@ -12,23 +12,13 @@
 <x-form-input name="fee" label="Fee" type="number" step="0.01" min="0"
               :value="$course->fee" />
 
-<div class="form-group">
-    <label for="difficulty">Difficulty</label>
-    <select id="difficulty" name="difficulty">
-        @foreach(['Easy', 'Medium', 'Hard'] as $level)
-            <option value="{{ $level }}" @selected(old('difficulty', $course->difficulty) === $level)>
-                {{ $level }}
-            </option>
-        @endforeach
-    </select>
-    @error('difficulty')
-        <p class="error">{{ $message }}</p>
-    @enderror
-</div>
+<x-form-select name="difficulty" label="Difficulty" :options="['Easy', 'Medium', 'Hard']"
+               :value="$course->difficulty" />
 
-<div class="form-group checkbox">
+<div class="mb-5 flex items-center gap-2">
     <input type="hidden" name="is_active" value="0">
     <input type="checkbox" id="is_active" name="is_active" value="1"
+           class="size-4 accent-blue-600"
            @checked(old('is_active', $course->is_active))>
-    <label for="is_active">Active</label>
+    <label for="is_active" class="text-sm font-medium text-gray-700">Active</label>
 </div>
